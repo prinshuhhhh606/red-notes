@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.rightbox {
+  height: 100%;
+  width: 50%;
+
+  margin: 30px;
+  gap: 40px;
+}
+.box {
+  margin-top: 30px;
+  gap: 35px;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+
+  overflow-y: auto;
+  height: 80vh;
+}
+.box::-webkit-scrollbar {
+  display: none;
+}
+.text {
+  color: white;
+  font-size: 30px;
+}
+
+.boxes {
+  background-image: url("../../assets/bg.webp");
+  background-size: cover;
+  height: 250px;
+  width: 200px;
+  background-color: black;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  
+}
+
+.boxes h2 {flex-direction: column;
+  margin: 10px;
+  color: black;
+  margin-top: 26px;
+  margin-left: 20px;
+}
+
+.boxes p {
+  margin-top: 14px;
+  margin-left: 20px;
+  color: black;
+  flex-grow: 1;
+  overflow-y: auto;
+  padding-right: 15px;
+  overflow-wrap: anywhere;
+}
+
+.boxes button {
+  color: white;
+  background-color: red;
+  padding: 5px;
+ 
+  margin-left: 30px;
+  height: 20px;
+  width: 140px;
+  border-radius: 5px;
+  font-weight: bold;
+  margin-top: auto;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.boxes button {
+  margin-top: auto;  /* automatically niche chala jayega */
+}
+
+.boxes button:active {
+  transform: scale(0.95);
+  background-color: red;
+}
