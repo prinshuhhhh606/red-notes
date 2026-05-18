@@ -2,26 +2,28 @@ import React from "react";
 import "./RightContent.css";
 
 const RightContent = (props) => {
-
   return (
     <div className="rightbox">
       <h1 className="text">Recent Notes</h1>
+
       <div className="box">
-        {props.notes && props.notes.length > 0 ? (
+        {props.notes.length > 0 ? (
           props.notes
             .slice()
             .reverse()
-            .map((note, idx) => (
-              <div className="boxes" key={idx}>
+            .map((note) => (
+              <div className="boxes" key={note.id}>
                 <h2>{note.title}</h2>
+
                 <p>{note.content}</p>
-                
-                  <button >Delete</button>
-                
+
+                <button onClick={() => props.deleteNote(note.id)}>
+                  Delete
+                </button>
               </div>
             ))
         ) : (
-          <p></p>
+          <p>No Notes Available</p>
         )}
       </div>
     </div>

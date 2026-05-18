@@ -4,13 +4,25 @@ import RightContent from "./RightContent";
 import "./Section.css";
 
 const Section = () => {
-  const [text, setText] = useState(""); // Title
-  const [note, setNote] = useState(""); // Content
-  const [notes, setNotes] = useState([]); // Array of {title, content}
- 
+  const [text, setText] = useState("");
+  const [note, setNote] = useState("");
+  const [notes, setNotes] = useState([]);
+
   function addNote(newNote) {
     if (!newNote.title && !newNote.content) return;
-    setNotes([...notes, newNote]);
+
+    const noteWithId = {
+      id: Date.now(),
+      ...newNote,
+    };
+
+    setNotes([...notes, noteWithId]);
+  }
+
+  function deleteNote(id) {
+    const updatedNotes = notes.filter((note) => note.id !== id);
+
+    setNotes(updatedNotes);
   }
 
   return (
@@ -21,10 +33,11 @@ const Section = () => {
         addNote={addNote}
         text={text}
         note={note}
-       
       />
+
       <div className="line"></div>
-      <RightContent notes={notes} />
+
+      <RightContent notes={notes} deleteNote={deleteNote} />
     </div>
   );
 };
